@@ -1,0 +1,13 @@
+{
+    "name": "chinaragomes/promohub",
+    "description": "Studio Chinara Gomes Promotion Application",
+    "autoload": {
+        "psr-4": {
+            "App\\": "app/"
+        }
+    },
+    "require": {
+        "vlucas/phpdotenv": "^5.5",
+        "google/apiclient": "^2.15"
+    }
+}

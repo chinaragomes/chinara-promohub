@@ -1,0 +1,23 @@
+{
+    "name": "Chinara PromoHub",
+    "short_name": "Chinara Promo",
+    "description": "Aplicativo oficial de promoções do Studio Chinara Gomes",
+    "start_url": "/",
+    "display": "standalone",
+    "background_color": "#FAF9F6",
+    "theme_color": "#B76E79",
+    "icons": [
+        {
+            "src": "/assets/img/icon-192.png",
+            "type": "image/png",
+            "sizes": "192x192"
+        },
+        {
+            "src": "/assets/img/icon-512.png",
+            "type": "image/png",
+            "sizes": "512x512"
+        }
+    ],
+    "orientation": "portrait",
+    "scope": "/"
+}

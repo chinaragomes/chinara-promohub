@@ -1,0 +1,54 @@
+version: "3.7"
+
+services:
+  chinara_promo:
+    build:
+      context: https://github.com/chinaragomes/chinara-promohub.git#main
+      dockerfile: Dockerfile
+    volumes:
+      - chinara_promo_data:/var/www/html
+    networks:
+      - minha_rede
+    environment:
+      - DB_HOST=mysql
+      - DB_PORT=3306
+      - DB_DATABASE=chinara_promohub
+      - DB_USERNAME=root
+      - DB_PASSWORD=3535376AjnnAjnn
+      - APP_URL=https://promo.chinaragomes.com
+      - APP_DEBUG=false
+      - APP_ENV=production
+      - GOOGLE_CLIENT_ID=${GOOGLE_CLIENT_ID}
+      - GOOGLE_CLIENT_SECRET=${GOOGLE_CLIENT_SECRET}
+      - GOOGLE_REDIRECT_URI=https://promo.chinaragomes.com/auth/google/callback
+    deploy:
+      mode: replicated
+      replicas: 1
+      placement:
+        constraints:
+          - node.role == manager
+      labels:
+        - traefik.enable=true
+        - traefik.http.routers.chinara_promo.rule=Host(`promo.chinaragomes.com`)
+        - traefik.http.routers.chinara_promo.entrypoints=websecure
+        - traefik.http.routers.chinara_promo.tls.certresolver=letsencryptresolver
+        - traefik.http.routers.chinara_promo.service=chinara_promo
+        - traefik.http.services.chinara_promo.loadbalancer.server.port=80
+        - traefik.http.services.chinara_promo.loadbalancer.passHostHeader=true
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 1G
+        reservations:
+          cpus: "0.5"
+          memory: 512M
+
+volumes:
+  chinara_promo_data:
+    external: true
+    name: chinara_promo_data
+
+networks:
+  minha_rede:
+    external: true
+    name: minha_rede
